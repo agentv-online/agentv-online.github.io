@@ -117,8 +117,8 @@ function frame(){
     x.s.style.clipPath=p>.999?'none':`polygon(${x.b.map((q,i)=>`${((q[0]+(rect[i][0]-q[0])*p)*100).toFixed(2)}% ${((q[1]+(rect[i][1]-q[1])*p)*100).toFixed(2)}%`).join()})`;
     if(!calm)x.i.style.transform=`translateY(${cl(-7.5+v*9,-15,0)}%)`;
     if(b.top<vh*.55&&b.bottom>vh*.45){document.body.style.backgroundColor=x.el.dataset.bg;document.body.style.setProperty('--live',x.el.style.getPropertyValue('--i'))}if(b.top<40&&b.bottom>40)hc=getComputedStyle(x.el).color}
-  for(const r of rooms){if(r.el.offsetParent===null)continue;const b=r.el.getBoundingClientRect();if(b.bottom<0||b.top>vh)continue;const mid=innerWidth<=820?vh*.76:vh*.5;let k=0;r.steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)k=i});focus(r,k);if(b.top<40&&b.bottom>40){hc='#fff';if(innerWidth>820)sc=getComputedStyle(r.el).color}}
-  for(const e of $('.plain,.how,.list')){const b=e.getBoundingClientRect();if(b.height&&b.top<40&&b.bottom>40)hc='#1b211d'}
+  for(const r of rooms){if(r.el.offsetParent===null)continue;const b=r.el.getBoundingClientRect();if(b.bottom<0||b.top>vh){$('.jump',r.el)[0].classList.remove('show');continue}const mid=innerWidth<=820?vh*.76:vh*.5;let k=0;r.steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)k=i});focus(r,k);$('.jump',r.el)[0].classList.toggle('show',k>0&&k<r.steps.length-1&&b.bottom>vh);if(b.top<40&&b.bottom>40){hc='#fff';if(innerWidth>820)sc=getComputedStyle(r.el).color}}
+  for(const e of $('.plain,.how,.list,.easy')){const b=e.getBoundingClientRect();if(b.height&&b.top<40&&b.bottom>40)hc='#1b211d'}
   top.classList.toggle('lit',lit);top.style.setProperty('--hc',hc);sc?top.style.setProperty('--sc',sc):top.style.removeProperty('--sc');const y=scrollY;if(Math.abs(y-ly)>6){top.classList.toggle('away',y>ly&&y>80&&!(live&&innerWidth>820));ly=y}return live}
 let busy=false;const tick=()=>{mx+=(tx-mx)*.05;my+=(ty-my)*.05;busy=frame()&&!calm;if(busy)requestAnimationFrame(tick)};
 addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(tick)}},{passive:true});tick();
